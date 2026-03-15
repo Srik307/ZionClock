@@ -53,31 +53,32 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.devicesList.layoutManager = LinearLayoutManager(requireContext())
+        binding.devicesList.layoutManager =
+            LinearLayoutManager(requireContext())
 
-        // Observe devices list
-        lifecycleScope.launch {
+        viewLifecycleOwner.lifecycleScope.launch {
             homeViewModel.devices.collect { devices ->
+
+                if (_binding == null) return@collect
+
                 if (devices.isEmpty()) {
                     binding.noDevicesMessage.visibility = View.VISIBLE
                     binding.devicesList.visibility = View.GONE
                 } else {
                     binding.noDevicesMessage.visibility = View.GONE
                     binding.devicesList.visibility = View.VISIBLE
-                    deviceAdapter = DeviceAdapter(devices) { device ->
-                        // Handle device click - can be used for viewing details or reconfiguring
-                    }
+
+                    deviceAdapter = DeviceAdapter(devices) { device -> }
+
                     binding.devicesList.adapter = deviceAdapter
                 }
             }
         }
 
-        // Add device button click listener - request permissions and show WiFi selection dialog
         binding.addDeviceBtn.setOnClickListener {
             requestPermissionsAndScanWiFi()
         }
     }
-
     private fun requestPermissionsAndScanWiFi() {
         val permissions = mutableListOf(
             Manifest.permission.ACCESS_WIFI_STATE,

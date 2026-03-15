@@ -66,12 +66,6 @@ class ConfigureViewModel(private val application: Application) : AndroidViewMode
 
             Log.d(TAG, "API call result: ${result.getOrNull() ?: result.exceptionOrNull()?.message}")
 
-            // Try to switch back to original network
-            if (currentNetworkSSID != null && currentNetworkSSID != "Zion-Clock-Config") {
-                Log.d(TAG, "Switching back to original network: $currentNetworkSSID")
-                val switchedBack = wifiNetworkManager.connectToNetwork(currentNetworkSSID)
-                Log.d(TAG, "Switch back result: $switchedBack")
-            }
 
             result.onSuccess { response ->
                 Log.d(TAG, "✓ Configuration sent successfully")
