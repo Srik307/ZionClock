@@ -30,14 +30,10 @@
             android:layout_marginTop="8dp"
             android:layout_marginBottom="4dp" />
 
-        <AutoCompleteTextView
+        <Spinner
             android:id="@+id/ssid_input"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="@string/select_wifi"
-            android:inputType="text"
-            android:padding="12dp"
-            android:background="@drawable/edit_text_background" />
             android:padding="12dp"
             android:background="@drawable/edit_text_background" />
 
@@ -80,14 +76,31 @@
             android:background="@drawable/edit_text_background" />
 
         <!-- Location Info -->
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Location Information"
-            android:textSize="14sp"
-            android:textStyle="bold"
+            android:orientation="horizontal"
             android:layout_marginTop="16dp"
-            android:layout_marginBottom="8dp" />
+            android:layout_marginBottom="8dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Location Information"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/detect_location_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Detect"
+                android:textSize="12sp"
+                android:padding="8dp"
+                android:layout_gravity="center_vertical" />
+
+        </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
